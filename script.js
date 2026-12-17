@@ -1,5 +1,5 @@
-// Cloudflare Worker 엔드포인트 (이소윤 팀장 전담 접수 서버)
-const WORKER_ENDPOINT = "https://siheung-prugio-leesoyun.mohanni1006.workers.dev/";
+// Cloudflare Worker 엔드포인트 (윤홍자 팀장 전담 접수 서버)
+const WORKER_ENDPOINT = "https://siheung-prugio-yunhongja.mohanni1006.workers.dev/";
 
 // 시화MTV 푸르지오 디오션 오피스텔 15개 타입(576실) 제원 데이터 (간결 키워드 구성)
 const UNIT_TYPE_DATA = {
@@ -387,29 +387,29 @@ document.addEventListener("DOMContentLoaded", () => {
           title: "🌊 [시화MTV 푸르지오 디오션] 신규 VIP 상담예약 접수",
           color: 0x00594c,
           fields: [
-            { name: "담당자", value: "이소윤 팀장", inline: true },
+            { name: "담당자", value: "윤홍자 팀장", inline: true },
             { name: "고객 성함", value: name, inline: true },
             { name: "연락처", value: phone, inline: true },
             { name: "방문 희망일시", value: visitScheduleText, inline: true },
             { name: "문의사항", value: memo || "없음", inline: false }
           ],
-          footer: { text: "시화MTV 푸르지오 디오션 · 이소윤 팀장 전용 랜딩페이지" },
+          footer: { text: "시화MTV 푸르지오 디오션 · 윤홍자 팀장 전용 랜딩페이지" },
           timestamp: nowIso
         }
       ]
     };
 
-    // 2) 문자(SMS) 웹훅용 페이로드 (이소윤 팀장 010-2010-8563 수신)
-    const smsText = `[시화MTV 푸르지오 디오션]\n신규 상담접수(이소윤 팀장)\n성함: ${name}\n연락처: ${phone}\n방문: ${date}${time ? ` ${time}` : ""}${memo ? `\n문의: ${memo}` : ""}`;
+    // 2) 문자(SMS) 웹훅용 페이로드 (윤홍자 팀장 010-2827-8112 수신)
+    const smsText = `[시화MTV 푸르지오 디오션]\n신규 상담접수(윤홍자 팀장)\n성함: ${name}\n연락처: ${phone}\n방문: ${date}${time ? ` ${time}` : ""}${memo ? `\n문의: ${memo}` : ""}`;
 
     const smsPayload = {
-      to: "010-2010-8563",
-      receiver: "01020108563",
+      to: "010-2827-8112",
+      receiver: "01028278112",
       text: smsText,
       message: smsText,
       content: smsText,
       project: "시화MTV 푸르지오 디오션",
-      manager: "이소윤 팀장",
+      manager: "윤홍자 팀장",
       name,
       phone,
       visitDate: date,
@@ -440,13 +440,13 @@ document.addEventListener("DOMContentLoaded", () => {
       confirmSummary.innerHTML = `
         <strong>${name}</strong>님, 시화MTV 푸르지오 디오션 VIP 상담예약이 정상 접수되었습니다.<br /><br />
         · 방문일시: ${visitScheduleText}${memo ? `<br />· 문의사항: ${memo}` : ""}<br /><br />
-        전담 <strong>이소윤 팀장(1800-2602)</strong>이 입력하신 연락처(<strong>${phone}</strong>)로 신속히 안내드리겠습니다.
+        전담 <strong>윤홍자 팀장(010-2827-8112)</strong>이 입력하신 연락처(<strong>${phone}</strong>)로 신속히 안내드리겠습니다.
       `;
       confirmModal.classList.add("open");
       reservationForm.reset();
     } catch (error) {
       console.error("Worker 전송 오류:", error);
-      alert("일시적인 통신 지연이 발생했습니다. 이소윤 팀장 직통전화(1800-2602) 또는 문자(010-2010-8563)로 연락 주시면 즉시 안내해 드리겠습니다.");
+      alert("일시적인 통신 지연이 발생했습니다. 윤홍자 팀장 직통전화·문자(010-2827-8112)로 연락 주시면 즉시 안내해 드리겠습니다.");
     } finally {
       submitBtn.disabled = false;
       submitBtn.innerHTML = originalBtnText;
