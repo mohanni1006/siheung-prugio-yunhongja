@@ -404,7 +404,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const smsPayload = {
       to: "010-2827-8112",
-      receiver: "01028278112",
+      receiver: "010-2827-8112",
       text: smsText,
       message: smsText,
       content: smsText,
